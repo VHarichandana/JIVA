@@ -296,6 +296,7 @@ def render_home():
             use_container_width=True,
             key="hero_explore"
         ):
+            st.query_params["page"] = "voc"
             st.session_state["current_page"] = "VOC Analysis"
             st.rerun()
 
@@ -305,6 +306,7 @@ def render_home():
             use_container_width=True,
             key="hero_ask"
         ):
+            st.query_params["page"] = "ask"
             st.session_state["current_page"] = "Home"
             st.session_state["scroll_to_ask_jiva"] = True
             st.rerun()
@@ -352,6 +354,7 @@ def render_home():
             use_container_width=True,
             key="card_btn_voc"
         ):
+            st.query_params["page"] = "voc"
             st.session_state["current_page"] = "VOC Analysis"
             st.rerun()
 
@@ -381,6 +384,7 @@ def render_home():
             use_container_width=True,
             key="card_btn_audio"
         ):
+            st.query_params["page"] = "audio"
             st.session_state["current_page"] = "Audio Analysis"
             st.rerun()
 
@@ -410,6 +414,7 @@ def render_home():
             use_container_width=True,
             key="card_btn_xray"
         ):
+            st.query_params["page"] = "xray"
             st.session_state["current_page"] = "X-ray Analysis"
             st.rerun()
 
@@ -439,6 +444,7 @@ def render_home():
             use_container_width=True,
             key="card_btn_vitals"
         ):
+            st.query_params["page"] = "video"
             st.session_state["current_page"] = "Video Analysis"
             st.rerun()
 
@@ -566,6 +572,7 @@ def render_home():
             type="primary",
             key="editorial_explore_xray"
         ):
+            st.query_params["page"] = "xray"
             st.session_state["current_page"] = "X-ray Analysis"
             st.rerun()
 
