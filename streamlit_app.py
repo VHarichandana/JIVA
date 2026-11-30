@@ -1,5 +1,13 @@
 import streamlit as st
+
 from utils.helpers import get_custom_css, check_connectivity
+
+from utils.auth import (
+    init_auth_state,
+    is_authenticated,
+    handle_logout_query,
+    render_login_page
+)
 
 st.set_page_config(
     page_title="JIVA - Multimodal Intelligence for Lung Health Analysis",
@@ -11,9 +19,25 @@ st.set_page_config(
 if check_connectivity():
     st.success("Online mode", icon="🟢")
 else:
-    st.warning("Offline mode: internet‑dependent AI features may be unavailable.", icon="⚠️")
+    st.warning("Offline mode: internet-dependent AI features may be unavailable.", icon="⚠️")
 
 st.markdown(get_custom_css(), unsafe_allow_html=True)
+
+
+# =========================================================
+# FRONTEND AUTHENTICATION GATE
+# =========================================================
+
+init_auth_state()
+
+# Handle logout request via ?logout=1 query parameter
+if handle_logout_query():
+    st.stop()
+
+# Protect application - display login page if unauthenticated
+if not is_authenticated():
+    render_login_page()
+    st.stop()
 
 
 # =========================================================
@@ -66,7 +90,7 @@ if current in reverse_page_map:
 
 
 # =========================================================
-# NAVBAR TEXT COLOR
+# NAVBAR TEXT COLOR & LOGOUT STYLING
 # Home -> White
 # Other pages -> JIVA MedIntell Blue
 # =========================================================
@@ -74,9 +98,15 @@ if current in reverse_page_map:
 if current == "Home":
     nav_text_color = "#FFFFFF"
     nav_text_shadow = "0 1px 3px rgba(0,70,100,0.42)"
+    logout_border_color = "rgba(255, 255, 255, 0.45)"
+    logout_hover_bg = "rgba(255, 255, 255, 0.22)"
+    logout_hover_color = "#FFFFFF"
 else:
     nav_text_color = "#0477A8"
     nav_text_shadow = "none"
+    logout_border_color = "rgba(4, 119, 168, 0.30)"
+    logout_hover_bg = "rgba(220, 38, 38, 0.10)"
+    logout_hover_color = "#dc2626"
 
 
 # =========================================================
@@ -294,6 +324,49 @@ st.html(
 
 
     /* =====================================
+       LOGOUT ACTION LINK
+       ===================================== */
+
+    .jiva-nav-logout {{
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        background: transparent !important;
+        background-color: transparent !important;
+
+        border: 1px solid {logout_border_color} !important;
+        border-radius: 8px !important;
+
+        padding: 0.32rem 0.85rem !important;
+        margin-left: 0.4rem !important;
+
+        color: {nav_text_color} !important;
+        -webkit-text-fill-color: {nav_text_color} !important;
+
+        text-decoration: none !important;
+
+        font-size: 0.88rem !important;
+        font-weight: 700 !important;
+
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        cursor: pointer !important;
+
+        text-shadow: {nav_text_shadow} !important;
+        transition: all 0.2s ease !important;
+    }}
+
+    .jiva-nav-logout:hover {{
+        background-color: {logout_hover_bg} !important;
+        border-color: {logout_hover_color} !important;
+        color: {logout_hover_color} !important;
+        -webkit-text-fill-color: {logout_hover_color} !important;
+        text-shadow: none !important;
+    }}
+
+
+    /* =====================================
        DIVIDER
        ===================================== */
 
@@ -329,6 +402,11 @@ st.html(
         .jiva-nav-link {{
             font-size: 0.82rem !important;
         }}
+
+        .jiva-nav-logout {{
+            font-size: 0.80rem !important;
+            padding: 0.25rem 0.65rem !important;
+        }}
     }}
 
     </style>
@@ -352,6 +430,7 @@ navbar_html = (
     f'<a class="jiva-nav-link {agent_active}" href="?page=agent">JIVA Agent</a>'
     # f'<a class="jiva-nav-link {performance_active}" href="?page=performance">Performance</a>'
     '<a class="jiva-nav-link" href="?page=home&ask=1">Ask JIVA</a>'
+    '<a class="jiva-nav-logout" href="?logout=1" title="Sign out of JIVA session">Logout</a>'
     '</div>'
     '</div>'
     '<hr class="jiva-navbar-divider">'

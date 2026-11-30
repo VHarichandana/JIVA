@@ -1,5 +1,6 @@
 # Streamlit secrets
 .streamlit/secrets.toml
+*.db
 
 # Python bytecode & cache
 __pycache__/
