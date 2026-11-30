@@ -13,6 +13,11 @@ __pycache__/
 venv/
 ENV/
 
-# OS artifacts
+# Scratch & temporary verification files
+scratch/
+*.tmp
+
+# OS & IDE artifacts
 .DS_Store
 Thumbs.db
+.vscode/

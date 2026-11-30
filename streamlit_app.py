@@ -36,18 +36,33 @@ page_map = {
     "voc": "VOC Analysis",
     "audio": "Audio Analysis",
     "xray": "X-ray Analysis",
-    "video": "Video Analysis"
-    # "performance": "Performance"
+    "video": "Video Analysis",
+    "agent": "JIVA Agent",
+    "ask": "Home"
 }
 
-if page_param in page_map:
-    st.session_state["current_page"] = page_map[page_param]
-
-if ask_param == "1":
+if page_param == "ask" or ask_param == "1":
     st.session_state["current_page"] = "Home"
     st.session_state["scroll_to_ask_jiva"] = True
+elif page_param in page_map:
+    st.session_state["current_page"] = page_map[page_param]
 
 current = st.session_state["current_page"]
+
+# Synchronize query parameters with active page so browser refresh preserves selected page
+reverse_page_map = {
+    "Home": "home",
+    "VOC Analysis": "voc",
+    "Audio Analysis": "audio",
+    "X-ray Analysis": "xray",
+    "Video Analysis": "video",
+    "JIVA Agent": "agent"
+}
+
+if current in reverse_page_map:
+    expected_param = "ask" if (current == "Home" and (page_param == "ask" or ask_param == "1")) else reverse_page_map[current]
+    if st.query_params.get("page") != expected_param:
+        st.query_params["page"] = expected_param
 
 
 # =========================================================
@@ -72,6 +87,7 @@ voc_active = "active" if current == "VOC Analysis" else ""
 audio_active = "active" if current == "Audio Analysis" else ""
 xray_active = "active" if current == "X-ray Analysis" else ""
 video_active = "active" if current == "Video Analysis" else ""
+agent_active = "active" if current == "JIVA Agent" else ""
 performance_active = "active" if current == "Performance" else ""
 
 
@@ -333,6 +349,7 @@ navbar_html = (
     f'<a class="jiva-nav-link {audio_active}" href="?page=audio">Audio Analysis</a>'
     f'<a class="jiva-nav-link {xray_active}" href="?page=xray">X-ray Analysis</a>'
     f'<a class="jiva-nav-link {video_active}" href="?page=video">Video Analysis</a>'
+    f'<a class="jiva-nav-link {agent_active}" href="?page=agent">JIVA Agent</a>'
     # f'<a class="jiva-nav-link {performance_active}" href="?page=performance">Performance</a>'
     '<a class="jiva-nav-link" href="?page=home&ask=1">Ask JIVA</a>'
     '</div>'
@@ -366,6 +383,10 @@ elif current == "X-ray Analysis":
 elif current == "Video Analysis":
     from pages.video_analysis import render_video_analysis
     render_video_analysis()
+
+elif current == "JIVA Agent":
+    from pages.agent_page import render_agent_page
+    render_agent_page()
 
 # elif current == "Performance":
 #     from pages.model_performance import render_model_performance
