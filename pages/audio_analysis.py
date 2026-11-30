@@ -3,6 +3,7 @@ import time
 import numpy as np
 import streamlit as st
 from utils.pdf_report import generate_audio_report
+from utils.helpers import check_connectivity
 
 
 def get_hf_token_internal():
@@ -12,6 +13,7 @@ def get_hf_token_internal():
 @st.cache_resource
 def load_stetholm_model():
     token = get_hf_token_internal()
+    local_files_only = not check_connectivity()
 
     if token:
         os.environ["HF_TOKEN"] = token
@@ -25,7 +27,8 @@ def load_stetholm_model():
         processor = AutoProcessor.from_pretrained(
             model_name,
             token=token,
-            trust_remote_code=True
+            trust_remote_code=True,
+            local_files_only=local_files_only
         )
 
         model = AutoModelForCausalLM.from_pretrained(
@@ -37,7 +40,8 @@ def load_stetholm_model():
                 else torch.float32
             ),
             device_map="auto" if torch.cuda.is_available() else None,
-            trust_remote_code=True
+            trust_remote_code=True,
+            local_files_only=local_files_only
         )
 
         return {

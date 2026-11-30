@@ -1,11 +1,17 @@
 import streamlit as st
-from utils.helpers import get_custom_css
+from utils.helpers import get_custom_css, check_connectivity
 
 st.set_page_config(
     page_title="JIVA - Multimodal Intelligence for Lung Health Analysis",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+
+# Connectivity status banner (online/offline)
+if check_connectivity():
+    st.success("Online mode", icon="🟢")
+else:
+    st.warning("Offline mode: internet‑dependent AI features may be unavailable.", icon="⚠️")
 
 st.markdown(get_custom_css(), unsafe_allow_html=True)
 

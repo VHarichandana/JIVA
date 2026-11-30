@@ -8,6 +8,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import streamlit as st
 
+from utils.helpers import check_connectivity
 from streamlit_webrtc import (
     webrtc_streamer,
     WebRtcMode,
@@ -166,6 +167,10 @@ class JIVABrowserRecorder(VideoProcessorBase):
 
 
 def render_video_analysis():
+
+    # Connectivity is checked once per render. Live WebRTC capture depends on
+    # network connectivity; uploaded clips remain available offline.
+    is_online = check_connectivity()
 
     # =========================================================
     # PRELOAD PHYFORMER
@@ -649,25 +654,31 @@ def render_video_analysis():
             "Record Live Video with Camera 📹"
         ):
 
-            st.html(
-                """
-                <div class="vital-card vital-card-soft"
-                     style="margin-bottom:1rem;">
+            if not is_online:
+                st.warning(
+                    "Live camera capture is unavailable offline. "
+                    "Use Upload Video File to analyze a clip locally."
+                )
+            else:
+                st.html(
+                    """
+                    <div class="vital-card vital-card-soft"
+                         style="margin-bottom:1rem;">
 
-                    <div class="vital-label">
-                        Live Camera Capture
+                        <div class="vital-label">
+                            Live Camera Capture
+                        </div>
+
+                        <div class="vital-text">
+                            The deployed app uses your browser camera.
+                            Keep your face centered with steady lighting.
+                            JIVA captures the first 160 frames and saves
+                            them for the existing PhysFormer pipeline.
+                        </div>
+
                     </div>
-
-                    <div class="vital-text">
-                        The deployed app uses your browser camera.
-                        Keep your face centered with steady lighting.
-                        JIVA captures the first 160 frames and saves
-                        them for the existing PhysFormer pipeline.
-                    </div>
-
-                </div>
-                """
-            )
+                    """
+                )
 
 
             auto_analyze = st.checkbox(
@@ -676,6 +687,7 @@ def render_video_analysis():
                     "after recording"
                 ),
                 value=True,
+                disabled=not is_online,
                 key="chk_auto_analyze"
             )
 
@@ -745,6 +757,7 @@ def render_video_analysis():
                         "🔴 Record 5-Second Video",
                         type="primary",
                         width="stretch",
+                        disabled=not is_online,
                         key="btn_start_camera_rec"
                     ):
 
@@ -1095,7 +1108,22 @@ def render_video_analysis():
             == "Record Live Video with Camera 📹"
         ):
 
-            if st.session_state.get(
+            if not is_online:
+                st.html(
+                    """
+                    <div class="video-preview-box">
+                        <div class="video-preview-title"
+                             style="color:#B45309;">
+                            Camera Unavailable Offline
+                        </div>
+                        <div class="video-preview-box-sub">
+                            Use Upload Video File to analyze a clip locally.
+                        </div>
+                    </div>
+                    """
+                )
+
+            elif st.session_state.get(
                 "camera_recording_active",
                 False
             ):
