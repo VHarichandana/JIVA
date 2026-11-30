@@ -665,3 +665,45 @@ def explain_prediction_shap(classifier, input_df, X_background, feature_names, c
     except Exception as e:
         fallback_msg = f"SHAP explanation fallback triggered: {str(e)}"
         return None, fallback_msg, str(e)
+
+
+def check_connectivity(
+    url: str = "https://huggingface.co",
+    timeout: int = 2,
+) -> bool:
+    """
+    Checks whether internet connectivity is available.
+
+    Sends a single HTTPS HEAD request to `url` with a `timeout`-second
+    deadline.  HEAD is used because it transfers no body, keeping the probe
+    as lightweight as possible.
+
+    Parameters
+    ----------
+    url : str
+        The endpoint to probe.  Defaults to huggingface.co — the same host
+        that the HuggingFace model loaders contact — so a True result means
+        the model-loading network path is reachable.
+    timeout : int
+        Maximum seconds to wait for the server to respond.  Defaults to 2.
+
+    Returns
+    -------
+    bool
+        True  — HTTP response received within the timeout (internet reachable).
+        False — Any exception (timeout, DNS failure, no route, SSL error, …).
+
+    Notes
+    -----
+    * Uses only ``urllib.request`` from the standard library; adds no new
+      package dependencies.
+    * Never raises — all exceptions are caught and mapped to False.
+    """
+    import urllib.request
+
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=timeout):
+            return True
+    except Exception:
+        return False

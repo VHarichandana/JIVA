@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image
 import streamlit as st
 from utils.pdf_report import generate_xray_report
+from utils.helpers import check_connectivity
 
 
 def get_hf_token_internal():
@@ -16,6 +17,7 @@ def get_hf_token_internal():
 @st.cache_resource
 def load_xray_vision_model():
     token = get_hf_token_internal()
+    local_files_only = not check_connectivity()
 
     if token:
         os.environ["HF_TOKEN"] = token
@@ -29,7 +31,8 @@ def load_xray_vision_model():
         processor = AutoProcessor.from_pretrained(
             model_name,
             token=token,
-            trust_remote_code=True
+            trust_remote_code=True,
+            local_files_only=local_files_only
         )
 
         model = AutoModelForVision2Seq.from_pretrained(
@@ -45,7 +48,8 @@ def load_xray_vision_model():
                 if torch.cuda.is_available()
                 else None
             ),
-            trust_remote_code=True
+            trust_remote_code=True,
+            local_files_only=local_files_only
         )
 
         return {
