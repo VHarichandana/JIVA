@@ -13,6 +13,7 @@ import soundfile as sf
 import speech_recognition as sr
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
+from utils.helpers import check_connectivity
 from components.jiva_knowledge import (
     PROJECT_KNOWLEDGE_BASE,
     SYSTEM_INSTRUCTIONS,
@@ -250,6 +251,10 @@ def transcribe_audio_query(audio_bytes: bytes, language_code: str = "en-US") -> 
         return ""
 
     r = sr.Recognizer()
+    # Caps the Google Speech Recognition HTTPS request at 5 s so the function
+    # returns quickly offline instead of blocking for the default 30+ s.
+    # operation_timeout is the documented SpeechRecognition attribute for this.
+    r.operation_timeout = 5
 
     # Strategy 1: Direct AudioFile reading
     try:
@@ -289,10 +294,13 @@ def load_jiva_chatbot_model():
     if not hf_token or not str(hf_token).strip() or "your_huggingface_token_here" in str(hf_token):
         raise RuntimeError("HF_TOKEN credential is not configured.")
 
+    local_files_only = not check_connectivity()
+
     tokenizer = AutoTokenizer.from_pretrained(
         MODEL_NAME,
         token=hf_token,
-        trust_remote_code=True
+        trust_remote_code=True,
+        local_files_only=local_files_only
     )
 
     is_cuda = torch.cuda.is_available()
@@ -305,7 +313,8 @@ def load_jiva_chatbot_model():
         trust_remote_code=True,
         torch_dtype=torch_dtype,
         device_map=device_map,
-        low_cpu_mem_usage=True
+        low_cpu_mem_usage=True,
+        local_files_only=local_files_only
     )
     model.eval()
 
