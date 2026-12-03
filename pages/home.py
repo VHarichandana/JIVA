@@ -7,23 +7,6 @@ def render_home():
 
     st.html("""
     <style>
-    .stApp {
-        background:
-            radial-gradient(
-                circle at 50% 8%,
-                rgba(52, 170, 210, 0.38) 0%,
-                rgba(95, 198, 226, 0.30) 35%,
-                transparent 68%
-            ),
-            linear-gradient(
-                180deg,
-                #BFE5F3 0%,
-                #CFEAF6 38%,
-                #DDF2F9 68%,
-                #F4FBFD 100%
-            ) !important;
-    }
-
     .sarvam-card {
         min-height: 300px;
         height: 300px;
