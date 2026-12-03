@@ -29,11 +29,29 @@ def get_custom_css():
     }
     
     .stApp {
-        background-color: var(--background);
+        background:
+            radial-gradient(circle at 50% 8%, rgba(52, 170, 210, 0.38) 0%, rgba(95, 198, 226, 0.30) 35%, transparent 68%),
+            linear-gradient(180deg, #BFE5F3 0%, #CFEAF6 38%, #DDF2F9 68%, #F4FBFD 100%) !important;
         color: var(--text);
         font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
         -webkit-font-smoothing: antialiased;
     }
+
+    .jiva-connectivity {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.45rem 0.85rem;
+        margin: 0 0 0.75rem 0;
+        border: 1px solid;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+    .jiva-connectivity.online { background: #e8f5ed; color: #14532d; border-color: #86c99c; }
+    .jiva-connectivity.offline { background: #fff4e5; color: #7c2d12; border-color: #f0bd75; }
+    .jiva-navbar-divider { border: 0; border-top: 1px solid rgba(30,120,160,0.18); margin: 0.3rem 0 1.5rem; }
     
     /* Hide Streamlit Header Chrome & Footer */
     header[data-testid="stHeader"] {
@@ -234,56 +252,21 @@ def get_custom_css():
         transform: none !important;
     }
     
-    /* Top Navbar Button Overrides (Transparent, text-based navigation, no dark box) */
-    .nav-btn button {
-        background-color: transparent !important;
-        background: transparent !important;
-        color: #1F2937 !important;
-        border: none !important;
-        box-shadow: none !important;
-        border-radius: 8px !important;
-        font-weight: 600 !important;
-        font-size: 0.88rem !important;
-        padding: 0.5rem 0.65rem !important;
-        white-space: nowrap !important;
-        width: 100% !important;
-        height: 38px !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        transition: background-color 0.2s ease, color 0.2s ease !important;
-        transform: none !important;
+    /* Keep all navbar items on one row; narrow screens can scroll the row. */
+    .st-key-jiva-nav { padding: 0.25rem 0 0.55rem; width: 100%; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+    .st-key-jiva-nav div[data-testid="stHorizontalBlock"] {
+        display: flex !important; flex-wrap: nowrap !important; align-items: center !important;
+        justify-content: space-between !important; column-gap: 0.25rem !important;
+        width: 100% !important; min-width: max-content !important;
     }
-    
-    .nav-btn button:hover {
-        background-color: rgba(255, 255, 255, 0.45) !important;
-        border: none !important;
-        box-shadow: none !important;
-        color: #111111 !important;
-        transform: none !important;
-    }
-
-    .nav-btn button:focus,
-    .nav-btn button:active {
-        background-color: transparent !important;
-        color: #3b50c8 !important;
-        box-shadow: none !important;
-        border: none !important;
-    }
-
-    .nav-btn.nav-btn-active button {
-        color: #3b50c8 !important;
-        font-weight: 700 !important;
-        border-bottom: 2px solid #3b50c8 !important;
-        border-radius: 0px !important;
-        background: transparent !important;
-    }
-
-    /* Hero Buttons Side-by-Side Horizontal Row Alignment */
-    div[data-testid="stHorizontalBlock"] {
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-    }
+    .st-key-jiva-nav [data-testid="column"]:has(.st-key-nav_home) { flex: 0 0 8.2rem !important; width: 8.2rem !important; }
+    .st-key-jiva-nav [data-testid="column"]:has(.st-key-nav_voc) { flex: 0 0 7.5rem !important; width: 7.5rem !important; }
+    .st-key-jiva-nav [data-testid="column"]:has(.st-key-nav_audio) { flex: 0 0 9.4rem !important; width: 9.4rem !important; }
+    .st-key-jiva-nav [data-testid="column"]:has(.st-key-nav_xray) { flex: 0 0 7.8rem !important; width: 7.8rem !important; }
+    .st-key-jiva-nav [data-testid="column"]:has(.st-key-nav_video) { flex: 0 0 7.9rem !important; width: 7.9rem !important; }
+    .st-key-jiva-nav [data-testid="column"]:has(.st-key-nav_agent) { flex: 0 0 7.4rem !important; width: 7.4rem !important; }
+    .st-key-jiva-nav [data-testid="column"]:has(.st-key-nav_ask) { flex: 0 0 6.8rem !important; width: 6.8rem !important; }
+    .st-key-jiva-nav [data-testid="column"]:has(.st-key-nav_logout) { flex: 0 0 6rem !important; width: 6rem !important; }
     
     /* Metric Cards */
     .metric-card {
@@ -434,50 +417,117 @@ def get_custom_css():
         font-weight: 500 !important;
     }
 
-    div[data-testid="stFileUploader"] > label,
-    div[data-testid="stFileUploader"] > label p,
-    div[data-testid="stFileUploader"] > label div p {
-        color: #374151 !important; /* Dark Slate Gray */
-        -webkit-text-fill-color: #374151 !important;
-        font-weight: 600 !important;
-    }
-
-    div[data-testid="stFileUploader"] section[data-testid="stFileUploadDropzone"] {
-        background-color: #ffffff !important;
-        border: 1.5px dashed #9CA3AF !important;
-        border-radius: 12px !important;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.03) !important;
-    }
-
-    div[data-testid="stFileUploader"] section[data-testid="stFileUploadDropzone"] span,
-    div[data-testid="stFileUploader"] section[data-testid="stFileUploadDropzone"] div,
-    div[data-testid="stFileUploader"] section[data-testid="stFileUploadDropzone"] p {
-        color: #4B5563 !important; /* Medium Slate Gray */
-        -webkit-text-fill-color: #4B5563 !important;
-        font-weight: 500 !important;
-    }
-
-    div[data-testid="stFileUploader"] section[data-testid="stFileUploadDropzone"] small {
-        color: #6B7280 !important; /* Slate Gray 500 */
-        -webkit-text-fill-color: #6B7280 !important;
-        font-weight: 500 !important;
-    }
-
-    div[data-testid="stFileUploader"] section[data-testid="stFileUploadDropzone"] button {
+    .stApp div[data-testid="stFileUploader"] > label,
+    .stApp div[data-testid="stFileUploader"] > label p,
+    .stApp div[data-testid="stFileUploader"] > label div p {
         color: #374151 !important;
         -webkit-text-fill-color: #374151 !important;
-        background-color: #F3F4F6 !important;
-        border: 1px solid #D1D5DB !important;
         font-weight: 600 !important;
     }
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button {
+        background: #e8f5fb !important;
+        color: #075985 !important;
+        -webkit-text-fill-color: #075985 !important;
+        border: 1px solid #7aaec4 !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        opacity: 1 !important;
+    }
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button:hover,
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button:active {
+        background: #d6edf7 !important;
+        color: #063f5b !important;
+        -webkit-text-fill-color: #063f5b !important;
+    }
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button:focus-visible {
+        outline: 3px solid #60a5fa !important;
+        outline-offset: 2px !important;
+    }
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button:disabled {
+        background: #e5e7eb !important;
+        color: #6b7280 !important;
+        -webkit-text-fill-color: #6b7280 !important;
+        border-color: #cbd5e1 !important;
+        opacity: 1 !important;
+    }
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button *,
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button svg {
+        color: #075985 !important;
+        -webkit-text-fill-color: #075985 !important;
+        fill: #075985 !important;
+        stroke: #075985 !important;
+    }
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button:hover *,
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button:active * {
+        color: #063f5b !important;
+        -webkit-text-fill-color: #063f5b !important;
+        fill: #063f5b !important;
+        stroke: #063f5b !important;
+    }
+    .stApp div[data-testid="stFileUploader"] section[data-testid="stFileUploaderDropzone"] button:disabled * {
+        color: #6b7280 !important;
+        -webkit-text-fill-color: #6b7280 !important;
+        fill: #6b7280 !important;
+        stroke: #6b7280 !important;
+    }
+    .stApp div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] span,
+    .stApp div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] small,
+    .stApp div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] div,
+    .stApp div[data-testid="stFileUploader"] [data-testid="stFileUploaderFileName"] {
+        color: #374151 !important;
+        -webkit-text-fill-color: #374151 !important;
+        opacity: 1 !important;
+    }
 
-    div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] span,
-    div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] small,
-    div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] div,
-    div[data-testid="stFileUploader"] [data-testid="stFileUploaderFileName"] {
-        color: #4B5563 !important;
-        -webkit-text-fill-color: #4B5563 !important;
-        font-weight: 500 !important;
+    /* Agent modality alerts use Streamlit's stAlertContainer component. */
+    .st-key-agent-intake-status div[data-testid="stHorizontalBlock"],
+    .st-key-agent-coverage-status div[data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: stretch !important;
+    }
+    .st-key-agent-intake-status div[data-testid="column"],
+    .st-key-agent-coverage-status div[data-testid="column"] {
+        display: flex !important;
+        flex: 1 1 10rem !important;
+        min-width: 10rem !important;
+        align-items: stretch !important;
+    }
+    .st-key-agent-intake-status div[data-testid="column"] [data-testid="stElementContainer"],
+    .st-key-agent-coverage-status div[data-testid="column"] [data-testid="stElementContainer"] {
+        display: flex !important;
+        flex: 1 !important;
+    }
+    .st-key-agent-intake-status [data-testid="stAlertContainer"],
+    .st-key-agent-coverage-status [data-testid="stAlertContainer"][role="alert"] {
+        background: #fff4e5 !important;
+        color: #713f12 !important;
+        border: 1px solid #edc27f !important;
+    }
+    .st-key-agent-coverage-status [data-testid="stAlertContainer"][role="status"] {
+        background: #e8f5ed !important;
+        color: #14532d !important;
+        border: 1px solid #9bcfa9 !important;
+    }
+    .st-key-agent-intake-status [data-testid="stAlertContainer"],
+    .st-key-agent-coverage-status [data-testid="stAlertContainer"] {
+        display: flex !important;
+        align-items: center !important;
+        flex: 1 !important;
+        width: 100% !important;
+        min-height: 4.75rem !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .st-key-agent-intake-status [data-testid="stAlertContainer"] *,
+    .st-key-agent-coverage-status [data-testid="stAlertContainer"] * {
+        color: inherit !important;
+        -webkit-text-fill-color: currentColor !important;
+    }
+    .st-key-agent-intake-status [data-testid="stAlertContainer"] svg,
+    .st-key-agent-coverage-status [data-testid="stAlertContainer"] svg {
+        fill: currentColor !important;
+        stroke: currentColor !important;
     }
 
     div[data-testid="stCheckbox"] label,
@@ -486,6 +536,69 @@ def get_custom_css():
         color: #4B5563 !important;
         -webkit-text-fill-color: #4B5563 !important;
         font-weight: 500 !important;
+    }
+
+    /* Explicit download-widget selectors: Streamlit renders its own button
+       wrapper, so download readability must not depend on normal button styles. */
+    .stApp div[data-testid="stDownloadButton"] button,
+    .stApp button[data-testid="stDownloadButton"] {
+        min-height: 2.65rem !important; padding: 0.6rem 1rem !important; border-radius: 10px !important;
+        background: #e8f5fb !important; color: #075985 !important; -webkit-text-fill-color: #075985 !important;
+        border: 1px solid #7aaec4 !important; font-weight: 700 !important; line-height: 1.25 !important;
+        opacity: 1 !important; white-space: normal !important;
+    }
+    .stApp div[data-testid="stDownloadButton"] button *,
+    .stApp button[data-testid="stDownloadButton"] * { color: #075985 !important; -webkit-text-fill-color: #075985 !important; fill: #075985 !important; }
+    .stApp div[data-testid="stDownloadButton"] button:hover,
+    .stApp button[data-testid="stDownloadButton"]:hover { background: #d6edf7 !important; color: #063f5b !important; border-color: #0477A8 !important; }
+    .stApp div[data-testid="stDownloadButton"] button:focus-visible,
+    .stApp button[data-testid="stDownloadButton"]:focus-visible { outline: 3px solid #60a5fa !important; outline-offset: 2px !important; }
+    .stApp div[data-testid="stDownloadButton"] button:disabled,
+    .stApp button[data-testid="stDownloadButton"]:disabled { background: #e5e7eb !important; color: #6b7280 !important; -webkit-text-fill-color: #6b7280 !important; border-color: #cbd5e1 !important; opacity: 1 !important; }
+
+    /* Shared action button states, with primary actions retaining a blue fill. */
+    .stApp div.stButton > button {
+        min-height: 2.65rem !important; padding: 0.6rem 1rem !important; border-radius: 10px !important;
+        background: #fff !important; color: #075985 !important; -webkit-text-fill-color: #075985 !important;
+        border: 1px solid #7aaec4 !important; font-weight: 700 !important; white-space: normal !important;
+    }
+    .stApp div.stButton > button[kind="primary"] { background: #0477A8 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border-color: #0477A8 !important; }
+    .stApp div.stButton > button:hover { background: #e6f3f8 !important; color: #06445f !important; -webkit-text-fill-color: #06445f !important; border-color: #0477A8 !important; }
+    .stApp div.stButton > button[kind="primary"]:hover { background: #03658f !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+    .stApp div.stButton > button:focus-visible { outline: 3px solid #60a5fa !important; outline-offset: 2px !important; }
+    .stApp div.stButton > button:disabled { background: #e5e7eb !important; color: #6b7280 !important; -webkit-text-fill-color: #6b7280 !important; border-color: #cbd5e1 !important; opacity: 1 !important; }
+
+    /* Reapply navigation styles after shared action-button rules. */
+    .stApp .st-key-jiva-nav div.stButton > button {
+        width: 100% !important; min-height: 2.65rem !important; height: auto !important;
+        padding: 0.5rem 0.2rem !important; white-space: nowrap !important; overflow: visible !important;
+        text-overflow: clip !important; line-height: 1.2 !important; font-size: 1.05rem !important; font-weight: 800 !important;
+        background: transparent !important; border: 0 !important; box-shadow: none !important;
+        color: #075985 !important; -webkit-text-fill-color: #075985 !important; border-radius: 8px !important;
+    }
+    .stApp .st-key-jiva-nav div.stButton > button:hover { background: rgba(255,255,255,0.62) !important; color: #063f5b !important; -webkit-text-fill-color: #063f5b !important; }
+    .stApp .st-key-jiva-nav div.stButton > button:focus-visible { outline: 3px solid #60a5fa !important; outline-offset: 1px !important; }
+    .stApp .st-key-nav_home div.stButton > button { font-size: 2.55rem !important; font-weight: 900 !important; letter-spacing: 0.04em !important; color: #0477A8 !important; -webkit-text-fill-color: #0477A8 !important; margin-right: 0.45rem !important; }
+    .stApp .st-key-nav_logout div.stButton > button { border: 1px solid #7aaec4 !important; }
+
+    /* Agent provenance audit: change text and icon contrast only. */
+    .st-key-agent-provenance-audit [data-testid="stExpander"] summary,
+    .st-key-agent-provenance-audit [data-testid="stExpander"] summary *,
+    .st-key-agent-provenance-audit [data-testid="stExpanderDetails"],
+    .st-key-agent-provenance-audit [data-testid="stExpanderDetails"] * {
+        color: #f9fafb !important;
+        -webkit-text-fill-color: #f9fafb !important;
+    }
+    .st-key-agent-provenance-audit [data-testid="stExpander"] summary svg,
+    .st-key-agent-provenance-audit [data-testid="stExpanderDetails"] svg {
+        fill: #f9fafb !important;
+        stroke: #f9fafb !important;
+    }
+
+    div[data-testid="stTextInput"] input,
+    div[data-testid="stTextArea"] textarea,
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+        background-color: #fff !important; color: #1f2937 !important; border-color: #cbd5e1 !important;
     }
     </style>
     """

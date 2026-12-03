@@ -216,12 +216,13 @@ def render_agent_page():
 
         if not active_inputs:
             st.info("Please upload one or more patient files above to begin evaluation.")
-            st.markdown("##### Modality Intake Status")
-            col_m1, col_m2, col_m3, col_m4 = st.columns(4)
-            col_m1.warning("VOC Biomarkers: ❌ Missing")
-            col_m2.warning("Cardiopulmonary Audio: ❌ Missing")
-            col_m3.warning("Chest Radiograph: ❌ Missing")
-            col_m4.warning("Facial Video rPPG: ❌ Missing")
+            with st.container(key="agent-intake-status"):
+                st.markdown("##### Modality Intake Status")
+                col_m1, col_m2, col_m3, col_m4 = st.columns(4)
+                col_m1.warning("VOC Biomarkers: ❌ Missing")
+                col_m2.warning("Cardiopulmonary Audio: ❌ Missing")
+                col_m3.warning("Chest Radiograph: ❌ Missing")
+                col_m4.warning("Facial Video rPPG: ❌ Missing")
             return
 
     # =========================================================================
@@ -237,14 +238,15 @@ def render_agent_page():
     present_modalities = {inp.modality.value for inp in analyzed_inputs if inp.is_valid}
     all_modalities = {"voc": "VOC Biomarkers", "audio": "Cardiopulmonary Audio", "xray": "Chest Radiograph", "video": "Facial Video rPPG"}
 
-    st.markdown("##### Modality Coverage Checklist")
-    chk_cols = st.columns(4)
-    for idx, (m_key, m_name) in enumerate(all_modalities.items()):
-        with chk_cols[idx]:
-            if m_key in present_modalities:
-                st.success(f"{m_name}: ✅ Detected")
-            else:
-                st.warning(f"{m_name}: ⚠️ Missing")
+    with st.container(key="agent-coverage-status"):
+        st.markdown("##### Modality Coverage Checklist")
+        chk_cols = st.columns(4)
+        for idx, (m_key, m_name) in enumerate(all_modalities.items()):
+            with chk_cols[idx]:
+                if m_key in present_modalities:
+                    st.success(f"{m_name}: ✅ Detected")
+                else:
+                    st.warning(f"{m_name}: ⚠️ Missing")
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -431,23 +433,24 @@ def render_agent_page():
             )
 
         # Provenance Inventory Summary
-        with st.expander("🔍 Provenance & Modality Execution Audit", expanded=True):
-            st.markdown(
-                f"""
-                - **Evaluation Mode:** `{'DEMONSTRATION (Benchmark Assets)' if is_demo_result else 'USER EVALUATION (Patient Data)'}`
-                - **Data Source:** {getattr(res, 'data_source_type', 'Patient Files')}
-                - **Session ID:** `{res.session_id}`
-                - **Execution Timestamp:** `{res.timestamp}`
-                - **Requested Modalities:** `[{', '.join(res.execution_plan).upper()}]`
-                - **Successfully Executed:** `[{', '.join(res.successful_modules).upper()}]`
-                - **Incomplete / Skipped:** `[{', '.join(res.failed_modules + res.skipped_modules + res.unavailable_modules).upper() or 'None'}]`
-                """
-            )
-            files_eval = getattr(res, "files_evaluated", [])
-            if files_eval:
-                st.markdown("**Evaluated Files Inventory:**")
-                for f in files_eval:
-                    st.caption(f"📄 **{f.get('filename')}** ({f.get('modality').upper()}) — Status: `{f.get('status').upper()}` [{f.get('source_type')}]")
+        with st.container(key="agent-provenance-audit"):
+            with st.expander("🔍 Provenance & Modality Execution Audit", expanded=True):
+                st.markdown(
+                    f"""
+                    - **Evaluation Mode:** `{'DEMONSTRATION (Benchmark Assets)' if is_demo_result else 'USER EVALUATION (Patient Data)'}`
+                    - **Data Source:** {getattr(res, 'data_source_type', 'Patient Files')}
+                    - **Session ID:** `{res.session_id}`
+                    - **Execution Timestamp:** `{res.timestamp}`
+                    - **Requested Modalities:** `[{', '.join(res.execution_plan).upper()}]`
+                    - **Successfully Executed:** `[{', '.join(res.successful_modules).upper()}]`
+                    - **Incomplete / Skipped:** `[{', '.join(res.failed_modules + res.skipped_modules + res.unavailable_modules).upper() or 'None'}]`
+                    """
+                )
+                files_eval = getattr(res, "files_evaluated", [])
+                if files_eval:
+                    st.markdown("**Evaluated Files Inventory:**")
+                    for f in files_eval:
+                        st.caption(f"📄 **{f.get('filename')}** ({f.get('modality').upper()}) — Status: `{f.get('status').upper()}` [{f.get('source_type')}]")
 
         # Executive Summary Box
         st.markdown(
